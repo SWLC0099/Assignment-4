@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package ricart;
+option go_package = "github.com/SWLC0099/assignment4/proto;proto";
+
+message RequestMsg {
+  int64 timestamp = 1;
+  string node_id = 2;
+}
+
+message ReplyMsg {
+  bool ok = 1;
+}
+
+service RicartService {
+  rpc RequestAccess(RequestMsg) returns (ReplyMsg);
+}
